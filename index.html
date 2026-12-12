@@ -6,58 +6,86 @@
 <title>Aktivitas Khusus ERT</title>
 <style>
   :root{
-    --bg:#F0EEFB; --surface:#FBFAFF; --primary:#7C5CFC; --primary-dark:#5a3fd6;
-    --text:#2E2A45; --muted:#8a86a0; --danger:#ff5a7a;
-    --shadow:8px 8px 16px rgba(0,0,0,.12), inset -4px -4px 8px rgba(0,0,0,.06), inset 4px 4px 8px rgba(255,255,255,.9);
-    --shadow-inset:inset 4px 4px 8px rgba(0,0,0,.10), inset -4px -4px 8px rgba(255,255,255,.9);
+    /* === TEMA BIRU === */
+    --bg:#EAF2FB;
+    --surface:#F7FAFF;
+    --primary:#2D7FF9;
+    --primary-dark:#1E5FCC;
+    --primary-soft:#DCEAFE;
+    --text:#1B2B45;
+    --muted:#6B7C97;
+    --danger:#F0506B;
+    --shadow:8px 8px 16px rgba(45,127,249,.10), inset -4px -4px 8px rgba(0,0,0,.04), inset 4px 4px 8px rgba(255,255,255,.95);
+    --shadow-inset:inset 4px 4px 8px rgba(45,127,249,.10), inset -4px -4px 8px rgba(255,255,255,.95);
   }
-  *{box-sizing:border-box}
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   body{
-    font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--text);
-    margin:0; padding:20px 16px 120px; display:flex; flex-direction:column; align-items:center;
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:var(--bg); color:var(--text);
+    margin:0; padding:20px 16px 120px;
+    display:flex; flex-direction:column; align-items:center;
     min-height:100vh;
   }
   .container{width:100%; max-width:640px}
-  h1{text-align:center; color:var(--primary); font-size:1.5rem; margin:8px 0 20px}
+  h1{text-align:center; color:var(--primary); font-size:1.5rem; margin:8px 0 20px; letter-spacing:.3px}
 
-  /* Clay Cards & Controls */
-  .clay-card{background:var(--surface); border-radius:24px; box-shadow:var(--shadow); padding:20px; margin-bottom:16px}
+  /* === Clay Card === */
+  .clay-card{
+    background:var(--surface);
+    border-radius:24px;
+    box-shadow:var(--shadow);
+    padding:20px; margin-bottom:16px;
+  }
+
+  /* === Buttons === */
   .clay-btn{
-    background:var(--primary); color:#fff; border:none; border-radius:18px; padding:14px 20px;
-    font-weight:700; font-size:15px; cursor:pointer; box-shadow:0 5px 0 var(--primary-dark);
-    transition:transform .08s, box-shadow .08s; width:100%;
+    background:var(--primary); color:#fff; border:none; border-radius:18px;
+    padding:14px 20px; font-weight:700; font-size:15px; cursor:pointer;
+    box-shadow:0 5px 0 var(--primary-dark);
+    transition:transform .08s, box-shadow .08s;
+    width:100%; font-family:inherit;
   }
   .clay-btn:active{transform:translateY(3px); box-shadow:0 2px 0 var(--primary-dark)}
   .clay-btn:disabled{opacity:.6; cursor:not-allowed}
-  .clay-btn.small{padding:8px 12px; font-size:12px; width:auto; border-radius:12px}
-  .clay-btn.ghost{background:#eceaf8; color:var(--primary); box-shadow:0 3px 0 #d4d0ee}
+  .clay-btn.small{padding:8px 14px; font-size:12px; width:auto; border-radius:12px}
+  .clay-btn.ghost{background:var(--primary-soft); color:var(--primary); box-shadow:0 3px 0 #c7dbf9}
+
+  /* === Inputs === */
   .clay-input, select, textarea{
-    width:100%; padding:13px 14px; border:none; border-radius:14px; background:var(--bg);
-    box-shadow:var(--shadow-inset); font-family:inherit; font-size:14px; color:var(--text);
+    width:100%; padding:13px 14px; border:none; border-radius:14px;
+    background:var(--bg); box-shadow:var(--shadow-inset);
+    font-family:inherit; font-size:14px; color:var(--text);
   }
   .clay-input:focus, select:focus, textarea:focus{outline:2px solid var(--primary)}
   label{display:block; font-size:13px; font-weight:600; margin:12px 0 6px; color:var(--muted)}
   .input-group{display:flex; gap:8px; align-items:center}
   .add-btn{
-    width:44px; min-width:44px; height:44px; border-radius:14px; background:var(--primary); color:#fff;
-    border:none; font-size:22px; line-height:1; cursor:pointer; box-shadow:0 4px 0 var(--primary-dark);
+    width:44px; min-width:44px; height:44px; border-radius:14px;
+    background:var(--primary); color:#fff; border:none;
+    font-size:22px; line-height:1; cursor:pointer;
+    box-shadow:0 4px 0 var(--primary-dark);
   }
   .add-btn:active{transform:translateY(2px); box-shadow:0 2px 0 var(--primary-dark)}
 
-  /* Preview foto */
+  /* === Preview foto === */
   .photo-preview-container{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
-  .preview-img{width:82px; height:82px; object-fit:cover; border-radius:14px; box-shadow:0 4px 10px rgba(0,0,0,.12)}
+  .preview-img{
+    width:82px; height:82px; object-fit:cover; border-radius:14px;
+    box-shadow:0 4px 10px rgba(45,127,249,.20);
+  }
 
-  /* ===== BOTTOM TAB BAR – EXPANDING LABEL ===== */
+  /* === Bottom Tab Bar — Expanding Label === */
   .bottom-nav{
     position:fixed; bottom:16px; left:50%; transform:translateX(-50%);
     display:flex; gap:8px; padding:8px; border-radius:22px;
     background:var(--surface); box-shadow:var(--shadow); z-index:900;
   }
   .nav-item{
-    display:flex; align-items:center; gap:0; padding:12px 16px; border-radius:16px;
-    background:transparent; border:none; cursor:pointer; color:var(--muted);
-    font-weight:700; font-size:14px; transition:all .3s ease; white-space:nowrap; overflow:hidden;
+    display:flex; align-items:center; padding:12px 16px;
+    border-radius:16px; background:transparent; border:none;
+    cursor:pointer; color:var(--muted); font-weight:700; font-size:14px;
+    transition:all .3s ease; white-space:nowrap; overflow:hidden;
+    font-family:inherit;
   }
   .nav-item .nav-icon{font-size:20px; line-height:1}
   .nav-item .nav-label{
@@ -65,85 +93,104 @@
     transition:max-width .3s ease, opacity .25s ease, margin-left .3s ease;
   }
   .nav-item.active{
-    background:var(--primary); color:#fff; box-shadow:0 5px 0 var(--primary-dark);
+    background:var(--primary); color:#fff;
+    box-shadow:0 5px 0 var(--primary-dark);
   }
-  .nav-item.active .nav-label{max-width:120px; opacity:1; margin-left:8px}
-  .nav-item:not(.active):active{background:#eceaf8}
+  .nav-item.active .nav-label{max-width:140px; opacity:1; margin-left:8px}
+  .nav-item:not(.active):active{background:var(--primary-soft)}
 
-  /* Table */
+  /* === Table === */
   .activity-table{width:100%; border-collapse:collapse; font-size:13px}
-  .activity-table th, .activity-table td{padding:10px 8px; text-align:left; border-bottom:1px solid #efecf9}
+  .activity-table th, .activity-table td{
+    padding:10px 8px; text-align:left; border-bottom:1px solid #dce7f5;
+  }
   .activity-table th{background:var(--bg); color:var(--muted); font-weight:700}
   .clickable-row{cursor:pointer; transition:background .15s}
-  .clickable-row:hover{background:#f7f5ff}
+  .clickable-row:hover{background:#f2f7ff}
 
-  /* Filter bar */
+  /* === Filter === */
   .filter-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
   .filter-grid label{margin-top:0}
   .filter-actions{display:flex; gap:8px; margin-top:12px}
 
-  /* Modal */
+  /* === Modal Foto === */
   .modal{
-    display:none; position:fixed; inset:0; background:rgba(20,15,40,.85); z-index:2000;
+    display:none; position:fixed; inset:0;
+    background:rgba(15,30,60,.88); z-index:2000;
     justify-content:center; align-items:center; padding:20px; flex-direction:column;
   }
   .modal.show{display:flex}
-  .modal-main{max-width:92vw; max-height:65vh; border-radius:20px; object-fit:contain; background:#000}
+  .modal-main{
+    max-width:92vw; max-height:65vh; border-radius:20px;
+    object-fit:contain; background:#000;
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+  }
   .modal-thumbs{display:flex; gap:8px; margin-top:12px}
-  .modal-thumbs img{width:60px; height:60px; object-fit:cover; border-radius:10px; cursor:pointer; opacity:.6; border:2px solid transparent}
+  .modal-thumbs img{
+    width:60px; height:60px; object-fit:cover; border-radius:10px;
+    cursor:pointer; opacity:.55; border:2px solid transparent;
+  }
   .modal-thumbs img.active{opacity:1; border-color:var(--primary)}
-  .modal-close{position:absolute; top:20px; right:20px; background:#fff; border:none; border-radius:50%; width:44px; height:44px; font-size:22px; cursor:pointer; font-weight:bold}
+  .modal-close{
+    position:absolute; top:20px; right:20px;
+    background:#fff; border:none; border-radius:50%;
+    width:44px; height:44px; font-size:22px; cursor:pointer; font-weight:bold;
+  }
 
-  /* Loading */
+  /* === Loading === */
   #loading{
-    display:none; position:fixed; inset:0; background:rgba(240,238,251,.9); z-index:3000;
+    display:none; position:fixed; inset:0;
+    background:rgba(234,242,251,.92); z-index:3000;
     flex-direction:column; justify-content:center; align-items:center; gap:16px;
   }
   #loading.show{display:flex}
   .loader{
     width:64px; height:64px; border-radius:50%;
-    border:8px solid #e5e1f7; border-top-color:var(--primary);
+    border:8px solid #cfe0f7; border-top-color:var(--primary);
     animation:spin .9s linear infinite;
   }
   @keyframes spin{to{transform:rotate(360deg)}}
 
-  /* Toast */
+  /* === Toast === */
   #toast{
-    position:fixed; top:20px; left:50%; transform:translateX(-50%) translateY(-120px);
-    background:var(--primary); color:#fff; padding:14px 22px; border-radius:16px;
-    font-weight:700; box-shadow:0 8px 24px rgba(124,92,252,.4); z-index:4000;
-    transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+    position:fixed; top:20px; left:50%;
+    transform:translateX(-50%) translateY(-140px);
+    background:var(--primary); color:#fff;
+    padding:14px 22px; border-radius:16px;
+    font-weight:700; box-shadow:0 8px 24px rgba(45,127,249,.4);
+    z-index:4000; transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+    max-width:90vw; text-align:center;
   }
   #toast.show{transform:translateX(-50%) translateY(0)}
-  #toast.error{background:var(--danger); box-shadow:0 8px 24px rgba(255,90,122,.4)}
+  #toast.error{background:var(--danger); box-shadow:0 8px 24px rgba(240,80,107,.4)}
 </style>
 </head>
 <body>
 
 <div class="container">
-  <h1>Aktivitas Khusus ERT</h1>
+  <h1>💙 Aktivitas Khusus ERT</h1>
 
-  <!-- FORM -->
+  <!-- ============ FORM ============ -->
   <div id="section-form" class="clay-card">
     <label>Tanggal Aktivitas</label>
     <input type="date" id="tanggal" class="clay-input">
 
     <label>Jenis Aktivitas</label>
     <div class="input-group">
-      <select id="jenis"></select>
-      <button class="add-btn" onclick="addMaster('jenis')">+</button>
+      <select id="jenis"><option value="">-- Pilih --</option></select>
+      <button class="add-btn" onclick="addMaster('jenis')" title="Tambah Jenis">+</button>
     </div>
 
-    <label>Nama Personil</label>
+    <label>Nama Personil Yang Terlibat</label>
     <div class="input-group">
-      <select id="personil"></select>
-      <button class="add-btn" onclick="addMaster('nama')">+</button>
+      <select id="personil"><option value="">-- Pilih --</option></select>
+      <button class="add-btn" onclick="addMaster('nama')" title="Tambah Nama">+</button>
     </div>
 
     <label>Lokasi Aktivitas</label>
     <div class="input-group">
-      <select id="lokasi"></select>
-      <button class="add-btn" onclick="addMaster('lokasi')">+</button>
+      <select id="lokasi"><option value="">-- Pilih --</option></select>
+      <button class="add-btn" onclick="addMaster('lokasi')" title="Tambah Lokasi">+</button>
     </div>
 
     <label>Keterangan</label>
@@ -156,10 +203,10 @@
     <button class="clay-btn" style="margin-top:16px" onclick="submitForm()">💾 Simpan Aktivitas</button>
   </div>
 
-  <!-- LIST -->
+  <!-- ============ LIST ============ -->
   <div id="section-list" style="display:none">
     <div class="clay-card">
-      <strong style="color:var(--primary)">🔎 Filter Aktivitas</strong>
+      <strong style="color:var(--primary); font-size:15px">🔎 Filter Aktivitas</strong>
       <div class="filter-grid" style="margin-top:10px">
         <div><label>Tanggal Awal</label><input type="date" id="filterFrom" class="clay-input"></div>
         <div><label>Tanggal Akhir</label><input type="date" id="filterTo" class="clay-input"></div>
@@ -173,7 +220,7 @@
     </div>
 
     <div class="clay-card">
-      <strong style="color:var(--primary)">📋 Daftar Aktivitas</strong>
+      <strong style="color:var(--primary); font-size:15px">📋 Daftar Aktivitas</strong>
       <div style="overflow-x:auto; margin-top:8px">
         <table class="activity-table" id="activityTable">
           <thead><tr><th>Tanggal</th><th>Jenis</th><th>Lokasi</th><th>Foto</th></tr></thead>
@@ -184,7 +231,7 @@
   </div>
 </div>
 
-<!-- BOTTOM NAV – Expanding Label -->
+<!-- ============ BOTTOM NAV ============ -->
 <nav class="bottom-nav">
   <button class="nav-item active" id="navForm" onclick="switchTab('form')">
     <span class="nav-icon">📝</span><span class="nav-label">Isi Form</span>
@@ -194,59 +241,63 @@
   </button>
 </nav>
 
-<!-- Modal Foto -->
+<!-- ============ MODAL FOTO ============ -->
 <div id="imageModal" class="modal">
   <button class="modal-close" onclick="closeModal()">×</button>
   <img id="modalImg" class="modal-main" src="">
   <div class="modal-thumbs" id="modalThumbs"></div>
 </div>
 
-<!-- Loading & Toast -->
-<div id="loading"><div class="loader"></div><p style="font-weight:700;color:var(--primary)">Menyimpan & mengompres…</p></div>
+<!-- ============ LOADING & TOAST ============ -->
+<div id="loading">
+  <div class="loader"></div>
+  <p style="font-weight:700; color:var(--primary)">Menyimpan & mengompres…</p>
+</div>
 <div id="toast"></div>
 
 <script>
-const GAS_URL = 'URL_WEB_APP_ANDA_DISINI';
+/* ========= GANTI DENGAN URL WEB APP ANDA ========= */
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbwT_mNZx4VVaYADfAZN2__kzMMSI1BS_Qk8x3GoREYHRU88oJK5tSFRqV53uw1ZV-fONg/exec';
 const BULAN = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 
-let masterData = { nama:[], jenis:[], lokasi:[] };
+let masterData = { nama: [], jenis: [], lokasi: [] };
 let selectedFiles = [];
-let tempNewMaster = { nama:null, jenis:null, lokasi:null };
+let tempNewMaster = { nama: null, jenis: null, lokasi: null };
 let allActivities = [];
 
-/* ===== Helpers ===== */
-// Format tanggal DD-MMM-YYYY dari string ISO / Date
-function formatTanggal(val) {
+/* ========= Helpers ========= */
+function formatTanggal(val){
   if (!val) return '-';
   let d;
   if (val instanceof Date) d = val;
   else {
-    // handle "2026-12-11" atau ISO lengkap
     const s = String(val).slice(0,10);
-    const parts = s.split('-');
-    d = new Date(Number(parts[0]), Number(parts[1])-1, Number(parts[2]));
+    const p = s.split('-');
+    if (p.length < 3) return String(val);
+    d = new Date(Number(p[0]), Number(p[1])-1, Number(p[2]));
   }
   if (isNaN(d)) return String(val);
   const dd = String(d.getDate()).padStart(2,'0');
-  const mmm = BULAN[d.getMonth()];
-  const yyyy = d.getFullYear();
-  return `${dd}-${mmm}-${yyyy}`;
+  return `${dd}-${BULAN[d.getMonth()]}-${d.getFullYear()}`;
 }
 
 function toast(msg, isError=false){
   const t = document.getElementById('toast');
-  t.textContent = msg; t.className = isError ? 'show error' : 'show';
-  setTimeout(()=> t.className = isError ? 'error' : '', 2500);
+  t.textContent = msg;
+  t.className = isError ? 'show error' : 'show';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(()=> t.className = '', 2600);
 }
-function showLoading(show){ document.getElementById('loading').classList.toggle('show', show); }
 
-/* ===== Init ===== */
+function showLoading(v){ document.getElementById('loading').classList.toggle('show', v); }
+
+/* ========= Init ========= */
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('tanggal').valueAsDate = new Date();
   loadMasterData();
 });
 
-/* ===== Tab switching ===== */
+/* ========= Tab switching ========= */
 function switchTab(tab){
   document.getElementById('section-form').style.display = tab==='form' ? 'block':'none';
   document.getElementById('section-list').style.display = tab==='list' ? 'block':'none';
@@ -255,27 +306,65 @@ function switchTab(tab){
   if (tab==='list') loadActivityList();
 }
 
-/* ===== Master data ===== */
+/* ========= MASTER DATA (sumber tunggal untuk form + filter) ========= */
 async function loadMasterData(){
   try{
-    const res = await fetch(`${GAS_URL}?action=getMaster`);
-    masterData = await res.json();
-    populateSelect('jenis', masterData.jenis);
+    const res = await fetch(`${GAS_URL}?action=getMaster`, { redirect: 'follow' });
+    const text = await res.text();
+
+    let data;
+    try { data = JSON.parse(text); }
+    catch {
+      console.error('Respons bukan JSON:', text.slice(0,200));
+      toast('Gagal memuat Master — cek URL Web App / deploy ulang', true);
+      return;
+    }
+
+    if (data.error){
+      toast('Master error: ' + data.error, true);
+      return;
+    }
+
+    masterData = {
+      nama:   Array.isArray(data.nama)   ? data.nama   : [],
+      jenis:  Array.isArray(data.jenis)  ? data.jenis  : [],
+      lokasi: Array.isArray(data.lokasi) ? data.lokasi : []
+    };
+
+    populateSelect('jenis',    masterData.jenis);
     populateSelect('personil', masterData.nama);
-    populateSelect('lokasi', masterData.lokasi);
-    // Filter jenis juga
-    const fj = document.getElementById('filterJenis');
-    fj.innerHTML = '<option value="">Semua Jenis</option>';
-    masterData.jenis.forEach(j=>{
-      const o = document.createElement('option'); o.value=j; o.textContent=j; fj.appendChild(o);
-    });
-  }catch(e){ console.error(e); }
+    populateSelect('lokasi',   masterData.lokasi);
+    populateFilterJenis(masterData.jenis);
+
+    console.log('✅ Master loaded:', masterData);
+  } catch(e){
+    console.error(e);
+    toast('Kesalahan jaringan memuat Master', true);
+  }
 }
 
 function populateSelect(id, items){
   const s = document.getElementById(id);
+  const prev = s.value;
   s.innerHTML = '<option value="">-- Pilih --</option>';
-  items.forEach(it=>{ const o=document.createElement('option'); o.value=it; o.textContent=it; s.appendChild(o); });
+  items.forEach(it=>{
+    const o = document.createElement('option');
+    o.value = it; o.textContent = it;
+    s.appendChild(o);
+  });
+  if (prev && items.includes(prev)) s.value = prev;
+}
+
+function populateFilterJenis(items){
+  const fj = document.getElementById('filterJenis');
+  const prev = fj.value;
+  fj.innerHTML = '<option value="">Semua Jenis</option>';
+  items.forEach(j=>{
+    const o = document.createElement('option');
+    o.value = j; o.textContent = j;
+    fj.appendChild(o);
+  });
+  if (prev && items.includes(prev)) fj.value = prev;
 }
 
 function addMaster(type){
@@ -286,7 +375,7 @@ function addMaster(type){
   toast(`"${val.trim()}" akan ditambahkan ke Master saat disimpan`);
 }
 
-/* ===== Photo preview & compression ===== */
+/* ========= FOTO: preview + kompres ========= */
 function previewPhotos(input){
   const c = document.getElementById('previewContainer');
   c.innerHTML = '';
@@ -295,7 +384,8 @@ function previewPhotos(input){
     const r = new FileReader();
     r.onload = e => {
       const img = document.createElement('img');
-      img.src = e.target.result; img.className='preview-img';
+      img.src = e.target.result;
+      img.className = 'preview-img';
       c.appendChild(img);
     };
     r.readAsDataURL(f);
@@ -310,39 +400,48 @@ async function compressImage(file){
       const img = new Image();
       img.onload = () => {
         const MAX = 800;
-        let scale = img.width > MAX ? MAX/img.width : 1;
+        const scale = img.width > MAX ? MAX / img.width : 1;
         const cv = document.createElement('canvas');
-        cv.width = img.width*scale; cv.height = img.height*scale;
-        cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
-        const dataUrl = cv.toDataURL('image/jpeg',0.7);
-        resolve({ mimeType:'image/jpeg', data:dataUrl.split(',')[1] });
+        cv.width  = Math.round(img.width  * scale);
+        cv.height = Math.round(img.height * scale);
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        const dataUrl = cv.toDataURL('image/jpeg', 0.7);
+        resolve({ mimeType: 'image/jpeg', data: dataUrl.split(',')[1] });
       };
+      img.onerror = () => resolve(null);
       img.src = e.target.result;
     };
     r.readAsDataURL(file);
   });
 }
 
-/* ===== Submit ===== */
+/* ========= SUBMIT ========= */
 async function submitForm(){
-  const tgl = document.getElementById('tanggal').value;
-  const jenis = document.getElementById('jenis').value;
+  const tgl     = document.getElementById('tanggal').value;
+  const jenis   = document.getElementById('jenis').value;
   const personil = document.getElementById('personil').value;
-  const lokasi = document.getElementById('lokasi').value;
+  const lokasi  = document.getElementById('lokasi').value;
+
   if (!tgl || !jenis || !personil || !lokasi){
-    toast('Lengkapi tanggal, jenis, personil, dan lokasi!', true); return;
+    toast('Lengkapi Tanggal, Jenis, Personil, dan Lokasi!', true);
+    return;
   }
 
   showLoading(true);
   try{
     const fotos = [];
-    for (const f of selectedFiles) fotos.push(await compressImage(f));
+    for (const f of selectedFiles){
+      const c = await compressImage(f);
+      if (c) fotos.push(c);
+    }
 
     const payload = {
       tanggal: tgl, jenis, personil, lokasi,
       keterangan: document.getElementById('keterangan').value,
-      fotos, newMasterData: tempNewMaster
+      fotos,
+      newMasterData: tempNewMaster
     };
+
     const res = await fetch(GAS_URL, { method:'POST', body: JSON.stringify(payload) });
     const result = await res.json();
 
@@ -353,27 +452,37 @@ async function submitForm(){
       document.getElementById('fotoInput').value = '';
       document.getElementById('personil').value = '';
       document.getElementById('lokasi').value = '';
-      selectedFiles = []; tempNewMaster = { nama:null, jenis:null, lokasi:null };
-      loadMasterData();
+      selectedFiles = [];
+      tempNewMaster = { nama:null, jenis:null, lokasi:null };
+      await loadMasterData();     // refresh dropdown + filter
     } else {
       toast('❌ ' + result.message, true);
     }
-  }catch(err){
+  } catch(err){
+    console.error(err);
     toast('❌ Kesalahan jaringan', true);
-  }finally{
+  } finally {
     showLoading(false);
   }
 }
 
-/* ===== List & Filter ===== */
+/* ========= LIST + FILTER ========= */
 async function loadActivityList(){
   const tb = document.querySelector('#activityTable tbody');
   tb.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted)">Memuat…</td></tr>';
   try{
     const res = await fetch(`${GAS_URL}?action=getAktivitas`);
     allActivities = await res.json();
+    if (!Array.isArray(allActivities)) allActivities = [];
+
     renderTable(allActivities);
-  }catch(e){
+
+    // Sertakan jenis dari histori yang mungkin belum ada di Master
+    const extra = [...new Set(allActivities.map(a=>a.jenis).filter(Boolean))];
+    const merged = [...new Set([...masterData.jenis, ...extra])].sort();
+    populateFilterJenis(merged);
+  } catch(e){
+    console.error(e);
     tb.innerHTML = '<tr><td colspan="4" style="color:var(--danger)">Gagal memuat data.</td></tr>';
   }
 }
@@ -388,26 +497,27 @@ function renderTable(rows){
   rows.slice().reverse().forEach(item=>{
     const tr = document.createElement('tr');
     tr.className = 'clickable-row';
-    const fotoCount = item.fotos.length;
+    const n = item.fotos.length;
+    const fotosJson = JSON.stringify(item.fotos).replace(/'/g, '&#39;');
     tr.innerHTML = `
       <td>${formatTanggal(item.tanggal)}</td>
-      <td>${item.jenis}</td>
-      <td>${item.lokasi}</td>
-      <td>${fotoCount ? `<button class="clay-btn small" onclick='openModal(${JSON.stringify(item.fotos).replace(/'/g,"&#39;")})'>📷 ${fotoCount}</button>` : '-'}</td>
+      <td>${item.jenis || '-'}</td>
+      <td>${item.lokasi || '-'}</td>
+      <td>${n ? `<button class="clay-btn small" onclick='openModal(${fotosJson})'>📷 ${n}</button>` : '-'}</td>
     `;
     tb.appendChild(tr);
   });
 }
 
 function applyFilter(){
-  const from = document.getElementById('filterFrom').value;
-  const to = document.getElementById('filterTo').value;
+  const from  = document.getElementById('filterFrom').value;
+  const to    = document.getElementById('filterTo').value;
   const jenis = document.getElementById('filterJenis').value;
 
   const filtered = allActivities.filter(a=>{
     const t = String(a.tanggal).slice(0,10);
-    if (from && t < from) return false;
-    if (to && t > to) return false;
+    if (from  && t < from) return false;
+    if (to    && t > to)   return false;
     if (jenis && a.jenis !== jenis) return false;
     return true;
   });
@@ -422,13 +532,13 @@ function resetFilter(){
   renderTable(allActivities);
 }
 
-/* ===== Modal foto ===== */
-let currentFotos = [];
+/* ========= MODAL FOTO ========= */
 function openModal(fotos){
-  currentFotos = fotos;
-  const modal = document.getElementById('imageModal');
-  const main = document.getElementById('modalImg');
+  if (!fotos || !fotos.length) return;
+  const modal  = document.getElementById('imageModal');
+  const main   = document.getElementById('modalImg');
   const thumbs = document.getElementById('modalThumbs');
+
   main.src = fotos[0];
   thumbs.innerHTML = '';
   fotos.forEach((url,i)=>{
