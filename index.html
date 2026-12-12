@@ -47,26 +47,39 @@
   }
   .clay-input:focus, select:focus, textarea:focus{outline:2px solid var(--primary)}
   label{display:block; font-size:13px; font-weight:600; margin:12px 0 6px; color:var(--muted)}
-  .input-group{display:flex; gap:8px; align-items:center}
+
+  /* input-group kini full width, add-btn di dalam field */
+  .input-group{position:relative; display:flex; align-items:center; gap:8px}
+  .input-group select.clay-input,
+  .input-group .multi-select{flex:1}
   .add-btn{
     width:44px; min-width:44px; height:44px; border-radius:14px;
     background:var(--primary); color:#fff; border:none;
-    font-size:22px; line-height:1; cursor:pointer;
+    font-size:22px; line-height:1; cursor:pointer; flex-shrink:0;
     box-shadow:0 4px 0 var(--primary-dark);
   }
   .add-btn:active{transform:translateY(2px); box-shadow:0 2px 0 var(--primary-dark)}
 
-  /* === Multi-select Personil === */
+  /* === Multi-select Personil (full width, tombol + di dalam) === */
   .multi-select{
     position:relative;
     background:var(--bg); border-radius:14px;
     box-shadow:var(--shadow-inset);
-    padding:8px 10px;
+    padding:8px 52px 8px 10px;   /* ruang kanan untuk tombol + */
     min-height:52px;
     display:flex; flex-wrap:wrap; gap:6px; align-items:center;
     cursor:text;
+    width:100%;
   }
   .multi-select:focus-within{outline:2px solid var(--primary)}
+  .multi-select .inside-add{
+    position:absolute; right:4px; top:50%; transform:translateY(-50%);
+    width:44px; height:44px; border-radius:12px;
+    background:var(--primary); color:#fff; border:none;
+    font-size:22px; line-height:1; cursor:pointer;
+    box-shadow:0 4px 0 var(--primary-dark);
+  }
+  .multi-select .inside-add:active{transform:translateY(calc(-50% + 2px)); box-shadow:0 2px 0 var(--primary-dark)}
   .chip{
     display:inline-flex; align-items:center; gap:6px;
     background:var(--primary); color:#fff;
@@ -79,7 +92,7 @@
     font-size:12px; cursor:pointer; padding:0;
   }
   .multi-input{
-    flex:1; min-width:120px; border:none; outline:none;
+    flex:1; min-width:100px; border:none; outline:none;
     background:transparent; padding:8px 4px;
     font-family:inherit; font-size:14px; color:var(--text);
   }
@@ -95,8 +108,6 @@
   }
   .dropdown-item:last-child{border-bottom:none}
   .dropdown-item:hover, .dropdown-item.active{background:var(--primary-soft); color:var(--primary)}
-  .dropdown-item.selected{font-weight:700; color:var(--primary)}
-  .dropdown-item.selected::after{content:" ✓"; float:right}
   .dropdown-empty{padding:12px 14px; font-size:13px; color:var(--muted); text-align:center}
 
   /* === Preview foto === */
@@ -170,7 +181,7 @@
 <body>
 
 <div class="container">
-  <h1>Aktivitas Khusus ERT</h1>
+  <h1>💙 Aktivitas Khusus ERT</h1>
 
   <!-- ============ FORM ============ -->
   <div id="section-form" class="clay-card">
@@ -179,22 +190,20 @@
 
     <label>Jenis Aktivitas</label>
     <div class="input-group">
-      <select id="jenis"><option value="">-- Pilih --</option></select>
+      <select id="jenis" class="clay-input"><option value="">-- Pilih --</option></select>
       <button class="add-btn" onclick="addMaster('jenis')" title="Tambah Jenis">+</button>
     </div>
 
     <label>Nama Personil Yang Terlibat <span style="color:var(--primary)">(bisa lebih dari 1)</span></label>
-    <div class="input-group">
-      <div class="multi-select" id="personilWrap" onclick="document.getElementById('personilInput').focus()">
-        <input type="text" id="personilInput" class="multi-input" placeholder="Ketik untuk cari / tambah…" autocomplete="off">
-        <div class="dropdown" id="personilDropdown"></div>
-      </div>
-      <button class="add-btn" onclick="addMaster('nama')" title="Tambah Nama">+</button>
+    <div class="multi-select" id="personilWrap">
+      <input type="text" id="personilInput" class="multi-input" placeholder="Ketik untuk cari / tambah…" autocomplete="off">
+      <div class="dropdown" id="personilDropdown"></div>
+      <button class="inside-add" type="button" onclick="addMaster('nama')" title="Tambah Nama">+</button>
     </div>
 
     <label>Lokasi Aktivitas</label>
     <div class="input-group">
-      <select id="lokasi"><option value="">-- Pilih --</option></select>
+      <select id="lokasi" class="clay-input"><option value="">-- Pilih --</option></select>
       <button class="add-btn" onclick="addMaster('lokasi')" title="Tambah Lokasi">+</button>
     </div>
 
@@ -269,7 +278,7 @@ let masterData = { nama: [], jenis: [], lokasi: [] };
 let selectedFiles = [];
 let tempNewMaster = { nama: [], jenis: [], lokasi: [] };
 let allActivities = [];
-let selectedPersonil = [];   // array nama terpilih
+let selectedPersonil = [];
 
 /* ========= Helpers ========= */
 function formatTanggal(val){
@@ -302,7 +311,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initPersonilMultiSelect();
   loadMasterData();
   document.addEventListener('click', (e)=>{
-    // tutup dropdown personil jika klik di luar
     const wrap = document.getElementById('personilWrap');
     if (wrap && !wrap.contains(e.target)) closePersonilDropdown();
   });
@@ -340,7 +348,7 @@ async function loadMasterData(){
     populateSelect('jenis',  masterData.jenis);
     populateSelect('lokasi', masterData.lokasi);
     populateFilterJenis(masterData.jenis);
-    renderPersonilDropdown(''); // refresh list opsi personil
+    renderPersonilDropdown('');
 
     console.log('✅ Master loaded:', masterData);
   } catch(e){
@@ -377,19 +385,34 @@ function addMaster(type){
   const label = type==='nama' ? 'Nama Personil' : type==='jenis' ? 'Jenis Aktivitas' : 'Lokasi';
   const val = prompt(`Tambah ${label} baru:`);
   if (!val || !val.trim()) return;
-  tempNewMaster[type].push(val.trim());
-  toast(`"${val.trim()}" akan ditambahkan ke Master saat disimpan`);
+  const v = val.trim();
+  tempNewMaster[type].push(v);
+  toast(`"${v}" akan ditambahkan ke Master saat disimpan`);
 
-  // Jika nama, langsung tambahkan ke pilihan personil agar bisa dipilih sekarang
   if (type === 'nama'){
-    if (!masterData.nama.includes(val.trim())) masterData.nama.push(val.trim());
+    if (!masterData.nama.includes(v)) masterData.nama.push(v);
     renderPersonilDropdown(document.getElementById('personilInput').value);
+  } else if (type === 'jenis'){
+    if (!masterData.jenis.includes(v)) masterData.jenis.push(v);
+    populateSelect('jenis', masterData.jenis);
+    populateFilterJenis(masterData.jenis);
+  } else if (type === 'lokasi'){
+    if (!masterData.lokasi.includes(v)) masterData.lokasi.push(v);
+    populateSelect('lokasi', masterData.lokasi);
   }
 }
 
 /* ========= MULTI-SELECT PERSONIL ========= */
 function initPersonilMultiSelect(){
   const input = document.getElementById('personilInput');
+  const wrap  = document.getElementById('personilWrap');
+
+  // Klik area kosong fokuskan input, tapi jangan ganggu klik tombol + atau chip
+  wrap.addEventListener('click', (e)=>{
+    if (e.target.closest('.inside-add') || e.target.closest('.chip')) return;
+    input.focus();
+  });
+
   input.addEventListener('input', (e)=> renderPersonilDropdown(e.target.value));
   input.addEventListener('focus', (e)=> renderPersonilDropdown(e.target.value));
   input.addEventListener('keydown', (e)=>{
@@ -397,7 +420,6 @@ function initPersonilMultiSelect(){
       e.preventDefault();
       const val = input.value.trim();
       if (!val) return;
-      // jika cocok dengan opsi, pilih opsi tsb; jika tidak, tambah sebagai master baru
       const match = masterData.nama.find(n => n.toLowerCase() === val.toLowerCase());
       if (match) addPersonil(match);
       else {
@@ -429,10 +451,13 @@ function renderPersonilDropdown(query){
       const div = document.createElement('div');
       div.className = 'dropdown-item';
       div.textContent = n;
-      div.onclick = ()=> { addPersonil(n); document.getElementById('personilInput').value=''; renderPersonilDropdown(''); };
+      div.onclick = ()=> {
+        addPersonil(n);
+        document.getElementById('personilInput').value='';
+        renderPersonilDropdown('');
+      };
       dd.appendChild(div);
     });
-    // Opsi tambah baru bila query tidak persis ada di master
     if (q && !masterData.nama.some(n => n.toLowerCase() === q)){
       const div = document.createElement('div');
       div.className = 'dropdown-item';
@@ -471,14 +496,18 @@ function removePersonil(name){
 function renderChips(){
   const wrap = document.getElementById('personilWrap');
   const input = document.getElementById('personilInput');
-  // hapus chip lama
   wrap.querySelectorAll('.chip').forEach(c => c.remove());
-  // sisipkan chip sebelum input
   selectedPersonil.forEach(name=>{
     const chip = document.createElement('span');
     chip.className = 'chip';
-    chip.innerHTML = `${name} <button type="button" aria-label="Hapus">×</button>`;
-    chip.querySelector('button').onclick = (e)=>{ e.stopPropagation(); removePersonil(name); };
+    const label = document.createElement('span');
+    label.textContent = name;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = '×';
+    btn.onclick = (e)=>{ e.stopPropagation(); removePersonil(name); };
+    chip.appendChild(label);
+    chip.appendChild(btn);
     wrap.insertBefore(chip, input);
   });
 }
@@ -489,36 +518,46 @@ function previewPhotos(input){
   c.innerHTML = '';
   selectedFiles = Array.from(input.files).slice(0,3);
   selectedFiles.forEach(f=>{
-    const r = new FileReader();
-    r.onload = e => {
+    const reader = new FileReader();  // FileReader BARU per file
+    reader.onload = (e) => {
       const img = document.createElement('img');
-      img.src = e.target.result; img.className = 'preview-img';
+      img.src = e.target.result;
+      img.className = 'preview-img';
       c.appendChild(img);
     };
-    r.readAsDataURL(f);
+    reader.onerror = () => console.warn('Gagal baca file', f.name);
+    reader.readAsDataURL(f);   // sekali saja
   });
 }
 
+/* === FIXED compressImage — hanya satu readAsDataURL === */
 async function compressImage(file){
-  return new Promise(resolve=>{
-    const r = new FileReader();
-    r.readAsDataURL(file);
-    r.onload = e => {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+
+    reader.onload = (e) => {
       const img = new Image();
       img.onload = () => {
-        const MAX = 800;
-        const scale = img.width > MAX ? MAX / img.width : 1;
-        const cv = document.createElement('canvas');
-        cv.width  = Math.round(img.width  * scale);
-        cv.height = Math.round(img.height * scale);
-        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-        const dataUrl = cv.toDataURL('image/jpeg', 0.7);
-        resolve({ mimeType: 'image/jpeg', data: dataUrl.split(',')[1] });
+        try {
+          const MAX = 800;
+          const scale = img.width > MAX ? MAX / img.width : 1;
+          const cv = document.createElement('canvas');
+          cv.width  = Math.round(img.width  * scale);
+          cv.height = Math.round(img.height * scale);
+          cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+          const dataUrl = cv.toDataURL('image/jpeg', 0.7);
+          resolve({ mimeType: 'image/jpeg', data: dataUrl.split(',')[1] });
+        } catch (err) {
+          console.error('Compress error:', err);
+          resolve(null);
+        }
       };
       img.onerror = () => resolve(null);
       img.src = e.target.result;
     };
-    r.readAsDataURL(file);
+
+    reader.onerror = () => resolve(null);
+    reader.readAsDataURL(file);   // ← HANYA SATU KALI
   });
 }
 
@@ -544,14 +583,13 @@ async function submitForm(){
     const payload = {
       tanggal: tgl,
       jenis,
-      personil: selectedPersonil,          // ← array
+      personil: selectedPersonil,
       lokasi,
       keterangan: document.getElementById('keterangan').value,
       fotos,
-      newMasterData: tempNewMaster         // ← semua array
+      newMasterData: tempNewMaster
     };
 
-    // Kirim sebagai text/plain agar TIDAK memicu CORS preflight
     const res = await fetch(GAS_URL, {
       method: 'POST',
       body: JSON.stringify(payload),
