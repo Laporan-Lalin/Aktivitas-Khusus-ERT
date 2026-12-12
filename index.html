@@ -48,7 +48,6 @@
   .clay-input:focus, select:focus, textarea:focus{outline:2px solid var(--primary)}
   label{display:block; font-size:13px; font-weight:600; margin:12px 0 6px; color:var(--muted)}
 
-  /* input-group kini full width, add-btn di dalam field */
   .input-group{position:relative; display:flex; align-items:center; gap:8px}
   .input-group select.clay-input,
   .input-group .multi-select{flex:1}
@@ -60,12 +59,12 @@
   }
   .add-btn:active{transform:translateY(2px); box-shadow:0 2px 0 var(--primary-dark)}
 
-  /* === Multi-select Personil (full width, tombol + di dalam) === */
+  /* === Multi-select Personil (Full Width) === */
   .multi-select{
     position:relative;
     background:var(--bg); border-radius:14px;
     box-shadow:var(--shadow-inset);
-    padding:8px 52px 8px 10px;   /* ruang kanan untuk tombol + */
+    padding:8px 52px 8px 10px;
     min-height:52px;
     display:flex; flex-wrap:wrap; gap:6px; align-items:center;
     cursor:text;
@@ -110,11 +109,9 @@
   .dropdown-item:hover, .dropdown-item.active{background:var(--primary-soft); color:var(--primary)}
   .dropdown-empty{padding:12px 14px; font-size:13px; color:var(--muted); text-align:center}
 
-  /* === Preview foto === */
   .photo-preview-container{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
   .preview-img{width:82px; height:82px; object-fit:cover; border-radius:14px; box-shadow:0 4px 10px rgba(45,127,249,.20)}
 
-  /* === Bottom Tab Bar === */
   .bottom-nav{
     position:fixed; bottom:16px; left:50%; transform:translateX(-50%);
     display:flex; gap:8px; padding:8px; border-radius:22px;
@@ -135,19 +132,16 @@
   .nav-item.active .nav-label{max-width:140px; opacity:1; margin-left:8px}
   .nav-item:not(.active):active{background:var(--primary-soft)}
 
-  /* === Table === */
   .activity-table{width:100%; border-collapse:collapse; font-size:13px}
   .activity-table th, .activity-table td{padding:10px 8px; text-align:left; border-bottom:1px solid #dce7f5}
   .activity-table th{background:var(--bg); color:var(--muted); font-weight:700}
   .clickable-row{cursor:pointer; transition:background .15s}
   .clickable-row:hover{background:#f2f7ff}
 
-  /* === Filter === */
   .filter-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
   .filter-grid label{margin-top:0}
   .filter-actions{display:flex; gap:8px; margin-top:12px}
 
-  /* === Modal Foto === */
   .modal{
     display:none; position:fixed; inset:0;
     background:rgba(15,30,60,.88); z-index:2000;
@@ -160,13 +154,11 @@
   .modal-thumbs img.active{opacity:1; border-color:var(--primary)}
   .modal-close{position:absolute; top:20px; right:20px; background:#fff; border:none; border-radius:50%; width:44px; height:44px; font-size:22px; cursor:pointer; font-weight:bold}
 
-  /* === Loading === */
   #loading{display:none; position:fixed; inset:0; background:rgba(234,242,251,.92); z-index:3000; flex-direction:column; justify-content:center; align-items:center; gap:16px}
   #loading.show{display:flex}
   .loader{width:64px; height:64px; border-radius:50%; border:8px solid #cfe0f7; border-top-color:var(--primary); animation:spin .9s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
 
-  /* === Toast === */
   #toast{
     position:fixed; top:20px; left:50%; transform:translateX(-50%) translateY(-140px);
     background:var(--primary); color:#fff; padding:14px 22px; border-radius:16px;
@@ -181,7 +173,8 @@
 <body>
 
 <div class="container">
-  <h1>💙 Aktivitas Khusus ERT</h1>
+  <!-- Judul tanpa emoji love -->
+  <h1>Aktivitas Khusus ERT</h1>
 
   <!-- ============ FORM ============ -->
   <div id="section-form" class="clay-card">
@@ -214,13 +207,13 @@
     <input type="file" id="fotoInput" accept="image/*" multiple onchange="previewPhotos(this)">
     <div class="photo-preview-container" id="previewContainer"></div>
 
-    <button class="clay-btn" style="margin-top:16px" onclick="submitForm()">💾 Simpan Aktivitas</button>
+    <button class="clay-btn" style="margin-top:16px" onclick="submitForm()">Simpan Aktivitas</button>
   </div>
 
   <!-- ============ LIST ============ -->
   <div id="section-list" style="display:none">
     <div class="clay-card">
-      <strong style="color:var(--primary); font-size:15px">🔎 Filter Aktivitas</strong>
+      <strong style="color:var(--primary); font-size:15px">Filter Aktivitas</strong>
       <div class="filter-grid" style="margin-top:10px">
         <div><label>Tanggal Awal</label><input type="date" id="filterFrom" class="clay-input"></div>
         <div><label>Tanggal Akhir</label><input type="date" id="filterTo" class="clay-input"></div>
@@ -234,7 +227,7 @@
     </div>
 
     <div class="clay-card">
-      <strong style="color:var(--primary); font-size:15px">📋 Daftar Aktivitas</strong>
+      <strong style="color:var(--primary); font-size:15px">Daftar Aktivitas</strong>
       <div style="overflow-x:auto; margin-top:8px">
         <table class="activity-table" id="activityTable">
           <thead><tr><th>Tanggal</th><th>Jenis</th><th>Personil</th><th>Lokasi</th><th>Foto</th></tr></thead>
@@ -270,7 +263,7 @@
 <div id="toast"></div>
 
 <script>
-/* ========= GANTI DENGAN URL WEB APP ANDA ========= */
+// GANTI DENGAN URL WEB APP GAS ANDA (Pastikan URL /exec)
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbwT_mNZx4VVaYADfAZN2__kzMMSI1BS_Qk8x3GoREYHRU88oJK5tSFRqV53uw1ZV-fONg/exec';
 const BULAN = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 
@@ -280,7 +273,7 @@ let tempNewMaster = { nama: [], jenis: [], lokasi: [] };
 let allActivities = [];
 let selectedPersonil = [];
 
-/* ========= Helpers ========= */
+/* ===== Helpers ===== */
 function formatTanggal(val){
   if (!val) return '-';
   let d;
@@ -296,6 +289,16 @@ function formatTanggal(val){
   return `${dd}-${BULAN[d.getMonth()]}-${d.getFullYear()}`;
 }
 
+/* === Konversi URL lama Drive ke format Thumbnail (mencegah foto pecah) === */
+function toThumbUrl(url){
+  if (!url) return '';
+  if (url.includes('thumbnail')) return url; // sudah benar
+  // Cari ID dari URL lama
+  const m = url.match(/[?&]id=([^&]+)/) || url.match(/\/d\/([^/]+)/);
+  if (m) return 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1000';
+  return url;
+}
+
 function toast(msg, isError=false){
   const t = document.getElementById('toast');
   t.textContent = msg;
@@ -305,7 +308,7 @@ function toast(msg, isError=false){
 }
 function showLoading(v){ document.getElementById('loading').classList.toggle('show', v); }
 
-/* ========= Init ========= */
+/* ===== Init ===== */
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('tanggal').valueAsDate = new Date();
   initPersonilMultiSelect();
@@ -316,7 +319,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-/* ========= Tab switching ========= */
+/* ===== Tab switching ===== */
 function switchTab(tab){
   document.getElementById('section-form').style.display = tab==='form' ? 'block':'none';
   document.getElementById('section-list').style.display = tab==='list' ? 'block':'none';
@@ -325,7 +328,7 @@ function switchTab(tab){
   if (tab==='list') loadActivityList();
 }
 
-/* ========= MASTER DATA ========= */
+/* ===== MASTER DATA ===== */
 async function loadMasterData(){
   try{
     const res = await fetch(`${GAS_URL}?action=getMaster`, { redirect: 'follow' });
@@ -402,12 +405,11 @@ function addMaster(type){
   }
 }
 
-/* ========= MULTI-SELECT PERSONIL ========= */
+/* ===== MULTI-SELECT PERSONIL ===== */
 function initPersonilMultiSelect(){
   const input = document.getElementById('personilInput');
   const wrap  = document.getElementById('personilWrap');
 
-  // Klik area kosong fokuskan input, tapi jangan ganggu klik tombol + atau chip
   wrap.addEventListener('click', (e)=>{
     if (e.target.closest('.inside-add') || e.target.closest('.chip')) return;
     input.focus();
@@ -512,13 +514,13 @@ function renderChips(){
   });
 }
 
-/* ========= FOTO: preview + kompres ========= */
+/* ===== FOTO: preview + kompres ===== */
 function previewPhotos(input){
   const c = document.getElementById('previewContainer');
   c.innerHTML = '';
   selectedFiles = Array.from(input.files).slice(0,3);
   selectedFiles.forEach(f=>{
-    const reader = new FileReader();  // FileReader BARU per file
+    const reader = new FileReader(); 
     reader.onload = (e) => {
       const img = document.createElement('img');
       img.src = e.target.result;
@@ -526,15 +528,13 @@ function previewPhotos(input){
       c.appendChild(img);
     };
     reader.onerror = () => console.warn('Gagal baca file', f.name);
-    reader.readAsDataURL(f);   // sekali saja
+    reader.readAsDataURL(f); // Panggil sekali saja
   });
 }
 
-/* === FIXED compressImage — hanya satu readAsDataURL === */
 async function compressImage(file){
   return new Promise((resolve) => {
     const reader = new FileReader();
-
     reader.onload = (e) => {
       const img = new Image();
       img.onload = () => {
@@ -555,13 +555,12 @@ async function compressImage(file){
       img.onerror = () => resolve(null);
       img.src = e.target.result;
     };
-
     reader.onerror = () => resolve(null);
-    reader.readAsDataURL(file);   // ← HANYA SATU KALI
+    reader.readAsDataURL(file); // Panggil sekali saja
   });
 }
 
-/* ========= SUBMIT ========= */
+/* ===== SUBMIT ===== */
 async function submitForm(){
   const tgl     = document.getElementById('tanggal').value;
   const jenis   = document.getElementById('jenis').value;
@@ -606,7 +605,7 @@ async function submitForm(){
     }
 
     if (result.status === 'success'){
-      toast('✅ Aktivitas berhasil disimpan!');
+      toast('Aktivitas berhasil disimpan!');
       document.getElementById('keterangan').value = '';
       document.getElementById('previewContainer').innerHTML = '';
       document.getElementById('fotoInput').value = '';
@@ -616,17 +615,17 @@ async function submitForm(){
       tempNewMaster = { nama: [], jenis: [], lokasi: [] };
       await loadMasterData();
     } else {
-      toast('❌ ' + (result.message || 'Gagal menyimpan'), true);
+      toast('' + (result.message || 'Gagal menyimpan'), true);
     }
   } catch(err){
     console.error(err);
-    toast('❌ Kesalahan jaringan: ' + (err.message || err), true);
+    toast('Kesalahan jaringan: ' + (err.message || err), true);
   } finally {
     showLoading(false);
   }
 }
 
-/* ========= LIST + FILTER ========= */
+/* ===== LIST + FILTER ===== */
 async function loadActivityList(){
   const tb = document.querySelector('#activityTable tbody');
   tb.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted)">Memuat…</td></tr>';
@@ -656,7 +655,10 @@ function renderTable(rows){
     const tr = document.createElement('tr');
     tr.className = 'clickable-row';
     const n = item.fotos.length;
-    const fotosJson = JSON.stringify(item.fotos).replace(/'/g, '&#39;');
+    // Konversi URL lama ke format thumbnail agar muncul
+    const fixedFotos = item.fotos.map(toThumbUrl);
+    const fotosJson = JSON.stringify(fixedFotos).replace(/'/g, '&#39;');
+    
     tr.innerHTML = `
       <td>${formatTanggal(item.tanggal)}</td>
       <td>${item.jenis || '-'}</td>
@@ -690,7 +692,7 @@ function resetFilter(){
   renderTable(allActivities);
 }
 
-/* ========= MODAL FOTO ========= */
+/* ===== MODAL FOTO ===== */
 function openModal(fotos){
   if (!fotos || !fotos.length) return;
   const modal  = document.getElementById('imageModal');
