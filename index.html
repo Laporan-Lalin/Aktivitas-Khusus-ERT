@@ -6,7 +6,6 @@
 <title>Aktivitas Khusus ERT</title>
 <style>
   :root{
-    /* === TEMA BIRU === */
     --bg:#EAF2FB;
     --surface:#F7FAFF;
     --primary:#2D7FF9;
@@ -23,26 +22,17 @@
     font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
     background:var(--bg); color:var(--text);
     margin:0; padding:20px 16px 120px;
-    display:flex; flex-direction:column; align-items:center;
-    min-height:100vh;
+    display:flex; flex-direction:column; align-items:center; min-height:100vh;
   }
   .container{width:100%; max-width:640px}
   h1{text-align:center; color:var(--primary); font-size:1.5rem; margin:8px 0 20px; letter-spacing:.3px}
 
-  /* === Clay Card === */
-  .clay-card{
-    background:var(--surface);
-    border-radius:24px;
-    box-shadow:var(--shadow);
-    padding:20px; margin-bottom:16px;
-  }
+  .clay-card{background:var(--surface); border-radius:24px; box-shadow:var(--shadow); padding:20px; margin-bottom:16px}
 
-  /* === Buttons === */
   .clay-btn{
     background:var(--primary); color:#fff; border:none; border-radius:18px;
     padding:14px 20px; font-weight:700; font-size:15px; cursor:pointer;
-    box-shadow:0 5px 0 var(--primary-dark);
-    transition:transform .08s, box-shadow .08s;
+    box-shadow:0 5px 0 var(--primary-dark); transition:transform .08s, box-shadow .08s;
     width:100%; font-family:inherit;
   }
   .clay-btn:active{transform:translateY(3px); box-shadow:0 2px 0 var(--primary-dark)}
@@ -50,7 +40,6 @@
   .clay-btn.small{padding:8px 14px; font-size:12px; width:auto; border-radius:12px}
   .clay-btn.ghost{background:var(--primary-soft); color:var(--primary); box-shadow:0 3px 0 #c7dbf9}
 
-  /* === Inputs === */
   .clay-input, select, textarea{
     width:100%; padding:13px 14px; border:none; border-radius:14px;
     background:var(--bg); box-shadow:var(--shadow-inset);
@@ -67,14 +56,54 @@
   }
   .add-btn:active{transform:translateY(2px); box-shadow:0 2px 0 var(--primary-dark)}
 
+  /* === Multi-select Personil === */
+  .multi-select{
+    position:relative;
+    background:var(--bg); border-radius:14px;
+    box-shadow:var(--shadow-inset);
+    padding:8px 10px;
+    min-height:52px;
+    display:flex; flex-wrap:wrap; gap:6px; align-items:center;
+    cursor:text;
+  }
+  .multi-select:focus-within{outline:2px solid var(--primary)}
+  .chip{
+    display:inline-flex; align-items:center; gap:6px;
+    background:var(--primary); color:#fff;
+    padding:6px 10px; border-radius:10px;
+    font-size:12px; font-weight:600; white-space:nowrap;
+  }
+  .chip button{
+    background:rgba(255,255,255,.25); color:#fff; border:none;
+    border-radius:50%; width:18px; height:18px; line-height:1;
+    font-size:12px; cursor:pointer; padding:0;
+  }
+  .multi-input{
+    flex:1; min-width:120px; border:none; outline:none;
+    background:transparent; padding:8px 4px;
+    font-family:inherit; font-size:14px; color:var(--text);
+  }
+  .dropdown{
+    position:absolute; top:calc(100% + 6px); left:0; right:0;
+    background:var(--surface); border-radius:14px; box-shadow:var(--shadow);
+    max-height:220px; overflow-y:auto; z-index:50; display:none;
+  }
+  .dropdown.show{display:block}
+  .dropdown-item{
+    padding:12px 14px; cursor:pointer; font-size:14px;
+    border-bottom:1px solid #e5eefb;
+  }
+  .dropdown-item:last-child{border-bottom:none}
+  .dropdown-item:hover, .dropdown-item.active{background:var(--primary-soft); color:var(--primary)}
+  .dropdown-item.selected{font-weight:700; color:var(--primary)}
+  .dropdown-item.selected::after{content:" ✓"; float:right}
+  .dropdown-empty{padding:12px 14px; font-size:13px; color:var(--muted); text-align:center}
+
   /* === Preview foto === */
   .photo-preview-container{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
-  .preview-img{
-    width:82px; height:82px; object-fit:cover; border-radius:14px;
-    box-shadow:0 4px 10px rgba(45,127,249,.20);
-  }
+  .preview-img{width:82px; height:82px; object-fit:cover; border-radius:14px; box-shadow:0 4px 10px rgba(45,127,249,.20)}
 
-  /* === Bottom Tab Bar — Expanding Label === */
+  /* === Bottom Tab Bar === */
   .bottom-nav{
     position:fixed; bottom:16px; left:50%; transform:translateX(-50%);
     display:flex; gap:8px; padding:8px; border-radius:22px;
@@ -84,26 +113,20 @@
     display:flex; align-items:center; padding:12px 16px;
     border-radius:16px; background:transparent; border:none;
     cursor:pointer; color:var(--muted); font-weight:700; font-size:14px;
-    transition:all .3s ease; white-space:nowrap; overflow:hidden;
-    font-family:inherit;
+    transition:all .3s ease; white-space:nowrap; overflow:hidden; font-family:inherit;
   }
   .nav-item .nav-icon{font-size:20px; line-height:1}
   .nav-item .nav-label{
     max-width:0; opacity:0; margin-left:0; overflow:hidden;
     transition:max-width .3s ease, opacity .25s ease, margin-left .3s ease;
   }
-  .nav-item.active{
-    background:var(--primary); color:#fff;
-    box-shadow:0 5px 0 var(--primary-dark);
-  }
+  .nav-item.active{background:var(--primary); color:#fff; box-shadow:0 5px 0 var(--primary-dark)}
   .nav-item.active .nav-label{max-width:140px; opacity:1; margin-left:8px}
   .nav-item:not(.active):active{background:var(--primary-soft)}
 
   /* === Table === */
   .activity-table{width:100%; border-collapse:collapse; font-size:13px}
-  .activity-table th, .activity-table td{
-    padding:10px 8px; text-align:left; border-bottom:1px solid #dce7f5;
-  }
+  .activity-table th, .activity-table td{padding:10px 8px; text-align:left; border-bottom:1px solid #dce7f5}
   .activity-table th{background:var(--bg); color:var(--muted); font-weight:700}
   .clickable-row{cursor:pointer; transition:background .15s}
   .clickable-row:hover{background:#f2f7ff}
@@ -120,43 +143,22 @@
     justify-content:center; align-items:center; padding:20px; flex-direction:column;
   }
   .modal.show{display:flex}
-  .modal-main{
-    max-width:92vw; max-height:65vh; border-radius:20px;
-    object-fit:contain; background:#000;
-    box-shadow:0 20px 60px rgba(0,0,0,.5);
-  }
+  .modal-main{max-width:92vw; max-height:65vh; border-radius:20px; object-fit:contain; background:#000; box-shadow:0 20px 60px rgba(0,0,0,.5)}
   .modal-thumbs{display:flex; gap:8px; margin-top:12px}
-  .modal-thumbs img{
-    width:60px; height:60px; object-fit:cover; border-radius:10px;
-    cursor:pointer; opacity:.55; border:2px solid transparent;
-  }
+  .modal-thumbs img{width:60px; height:60px; object-fit:cover; border-radius:10px; cursor:pointer; opacity:.55; border:2px solid transparent}
   .modal-thumbs img.active{opacity:1; border-color:var(--primary)}
-  .modal-close{
-    position:absolute; top:20px; right:20px;
-    background:#fff; border:none; border-radius:50%;
-    width:44px; height:44px; font-size:22px; cursor:pointer; font-weight:bold;
-  }
+  .modal-close{position:absolute; top:20px; right:20px; background:#fff; border:none; border-radius:50%; width:44px; height:44px; font-size:22px; cursor:pointer; font-weight:bold}
 
   /* === Loading === */
-  #loading{
-    display:none; position:fixed; inset:0;
-    background:rgba(234,242,251,.92); z-index:3000;
-    flex-direction:column; justify-content:center; align-items:center; gap:16px;
-  }
+  #loading{display:none; position:fixed; inset:0; background:rgba(234,242,251,.92); z-index:3000; flex-direction:column; justify-content:center; align-items:center; gap:16px}
   #loading.show{display:flex}
-  .loader{
-    width:64px; height:64px; border-radius:50%;
-    border:8px solid #cfe0f7; border-top-color:var(--primary);
-    animation:spin .9s linear infinite;
-  }
+  .loader{width:64px; height:64px; border-radius:50%; border:8px solid #cfe0f7; border-top-color:var(--primary); animation:spin .9s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
 
   /* === Toast === */
   #toast{
-    position:fixed; top:20px; left:50%;
-    transform:translateX(-50%) translateY(-140px);
-    background:var(--primary); color:#fff;
-    padding:14px 22px; border-radius:16px;
+    position:fixed; top:20px; left:50%; transform:translateX(-50%) translateY(-140px);
+    background:var(--primary); color:#fff; padding:14px 22px; border-radius:16px;
     font-weight:700; box-shadow:0 8px 24px rgba(45,127,249,.4);
     z-index:4000; transition:transform .35s cubic-bezier(.34,1.56,.64,1);
     max-width:90vw; text-align:center;
@@ -168,7 +170,7 @@
 <body>
 
 <div class="container">
-  <h1>💙 Aktivitas Khusus ERT</h1>
+  <h1>Aktivitas Khusus ERT</h1>
 
   <!-- ============ FORM ============ -->
   <div id="section-form" class="clay-card">
@@ -181,9 +183,12 @@
       <button class="add-btn" onclick="addMaster('jenis')" title="Tambah Jenis">+</button>
     </div>
 
-    <label>Nama Personil Yang Terlibat</label>
+    <label>Nama Personil Yang Terlibat <span style="color:var(--primary)">(bisa lebih dari 1)</span></label>
     <div class="input-group">
-      <select id="personil"><option value="">-- Pilih --</option></select>
+      <div class="multi-select" id="personilWrap" onclick="document.getElementById('personilInput').focus()">
+        <input type="text" id="personilInput" class="multi-input" placeholder="Ketik untuk cari / tambah…" autocomplete="off">
+        <div class="dropdown" id="personilDropdown"></div>
+      </div>
       <button class="add-btn" onclick="addMaster('nama')" title="Tambah Nama">+</button>
     </div>
 
@@ -223,7 +228,7 @@
       <strong style="color:var(--primary); font-size:15px">📋 Daftar Aktivitas</strong>
       <div style="overflow-x:auto; margin-top:8px">
         <table class="activity-table" id="activityTable">
-          <thead><tr><th>Tanggal</th><th>Jenis</th><th>Lokasi</th><th>Foto</th></tr></thead>
+          <thead><tr><th>Tanggal</th><th>Jenis</th><th>Personil</th><th>Lokasi</th><th>Foto</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
@@ -262,8 +267,9 @@ const BULAN = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov'
 
 let masterData = { nama: [], jenis: [], lokasi: [] };
 let selectedFiles = [];
-let tempNewMaster = { nama: null, jenis: null, lokasi: null };
+let tempNewMaster = { nama: [], jenis: [], lokasi: [] };
 let allActivities = [];
+let selectedPersonil = [];   // array nama terpilih
 
 /* ========= Helpers ========= */
 function formatTanggal(val){
@@ -286,15 +292,20 @@ function toast(msg, isError=false){
   t.textContent = msg;
   t.className = isError ? 'show error' : 'show';
   clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(()=> t.className = '', 2600);
+  window._toastTimer = setTimeout(()=> t.className = '', 2800);
 }
-
 function showLoading(v){ document.getElementById('loading').classList.toggle('show', v); }
 
 /* ========= Init ========= */
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('tanggal').valueAsDate = new Date();
+  initPersonilMultiSelect();
   loadMasterData();
+  document.addEventListener('click', (e)=>{
+    // tutup dropdown personil jika klik di luar
+    const wrap = document.getElementById('personilWrap');
+    if (wrap && !wrap.contains(e.target)) closePersonilDropdown();
+  });
 });
 
 /* ========= Tab switching ========= */
@@ -306,12 +317,11 @@ function switchTab(tab){
   if (tab==='list') loadActivityList();
 }
 
-/* ========= MASTER DATA (sumber tunggal untuk form + filter) ========= */
+/* ========= MASTER DATA ========= */
 async function loadMasterData(){
   try{
     const res = await fetch(`${GAS_URL}?action=getMaster`, { redirect: 'follow' });
     const text = await res.text();
-
     let data;
     try { data = JSON.parse(text); }
     catch {
@@ -319,11 +329,7 @@ async function loadMasterData(){
       toast('Gagal memuat Master — cek URL Web App / deploy ulang', true);
       return;
     }
-
-    if (data.error){
-      toast('Master error: ' + data.error, true);
-      return;
-    }
+    if (data.error){ toast('Master error: ' + data.error, true); return; }
 
     masterData = {
       nama:   Array.isArray(data.nama)   ? data.nama   : [],
@@ -331,10 +337,10 @@ async function loadMasterData(){
       lokasi: Array.isArray(data.lokasi) ? data.lokasi : []
     };
 
-    populateSelect('jenis',    masterData.jenis);
-    populateSelect('personil', masterData.nama);
-    populateSelect('lokasi',   masterData.lokasi);
+    populateSelect('jenis',  masterData.jenis);
+    populateSelect('lokasi', masterData.lokasi);
     populateFilterJenis(masterData.jenis);
+    renderPersonilDropdown(''); // refresh list opsi personil
 
     console.log('✅ Master loaded:', masterData);
   } catch(e){
@@ -371,8 +377,110 @@ function addMaster(type){
   const label = type==='nama' ? 'Nama Personil' : type==='jenis' ? 'Jenis Aktivitas' : 'Lokasi';
   const val = prompt(`Tambah ${label} baru:`);
   if (!val || !val.trim()) return;
-  tempNewMaster[type] = val.trim();
+  tempNewMaster[type].push(val.trim());
   toast(`"${val.trim()}" akan ditambahkan ke Master saat disimpan`);
+
+  // Jika nama, langsung tambahkan ke pilihan personil agar bisa dipilih sekarang
+  if (type === 'nama'){
+    if (!masterData.nama.includes(val.trim())) masterData.nama.push(val.trim());
+    renderPersonilDropdown(document.getElementById('personilInput').value);
+  }
+}
+
+/* ========= MULTI-SELECT PERSONIL ========= */
+function initPersonilMultiSelect(){
+  const input = document.getElementById('personilInput');
+  input.addEventListener('input', (e)=> renderPersonilDropdown(e.target.value));
+  input.addEventListener('focus', (e)=> renderPersonilDropdown(e.target.value));
+  input.addEventListener('keydown', (e)=>{
+    if (e.key === 'Enter'){
+      e.preventDefault();
+      const val = input.value.trim();
+      if (!val) return;
+      // jika cocok dengan opsi, pilih opsi tsb; jika tidak, tambah sebagai master baru
+      const match = masterData.nama.find(n => n.toLowerCase() === val.toLowerCase());
+      if (match) addPersonil(match);
+      else {
+        addPersonil(val);
+        tempNewMaster.nama.push(val);
+        if (!masterData.nama.includes(val)) masterData.nama.push(val);
+        toast(`"${val}" akan ditambahkan ke Master saat disimpan`);
+      }
+      input.value = '';
+      renderPersonilDropdown('');
+    } else if (e.key === 'Backspace' && input.value === '' && selectedPersonil.length){
+      removePersonil(selectedPersonil[selectedPersonil.length - 1]);
+    }
+  });
+}
+
+function renderPersonilDropdown(query){
+  const dd = document.getElementById('personilDropdown');
+  const q = String(query || '').toLowerCase().trim();
+  const filtered = masterData.nama.filter(n =>
+    !selectedPersonil.includes(n) && (!q || n.toLowerCase().includes(q))
+  );
+  dd.innerHTML = '';
+
+  if (filtered.length === 0 && !q){
+    dd.innerHTML = '<div class="dropdown-empty">Belum ada data. Klik + untuk menambah.</div>';
+  } else {
+    filtered.forEach(n=>{
+      const div = document.createElement('div');
+      div.className = 'dropdown-item';
+      div.textContent = n;
+      div.onclick = ()=> { addPersonil(n); document.getElementById('personilInput').value=''; renderPersonilDropdown(''); };
+      dd.appendChild(div);
+    });
+    // Opsi tambah baru bila query tidak persis ada di master
+    if (q && !masterData.nama.some(n => n.toLowerCase() === q)){
+      const div = document.createElement('div');
+      div.className = 'dropdown-item';
+      div.style.fontStyle = 'italic';
+      div.textContent = `+ Tambah "${query.trim()}"`;
+      div.onclick = ()=> {
+        const val = query.trim();
+        if (!val) return;
+        addPersonil(val);
+        tempNewMaster.nama.push(val);
+        if (!masterData.nama.includes(val)) masterData.nama.push(val);
+        toast(`"${val}" akan ditambahkan ke Master saat disimpan`);
+        document.getElementById('personilInput').value='';
+        renderPersonilDropdown('');
+      };
+      dd.appendChild(div);
+    }
+  }
+  dd.classList.add('show');
+}
+function closePersonilDropdown(){
+  document.getElementById('personilDropdown').classList.remove('show');
+}
+
+function addPersonil(name){
+  if (!name || selectedPersonil.includes(name)) return;
+  selectedPersonil.push(name);
+  renderChips();
+  renderPersonilDropdown(document.getElementById('personilInput').value);
+}
+function removePersonil(name){
+  selectedPersonil = selectedPersonil.filter(n => n !== name);
+  renderChips();
+  renderPersonilDropdown(document.getElementById('personilInput').value);
+}
+function renderChips(){
+  const wrap = document.getElementById('personilWrap');
+  const input = document.getElementById('personilInput');
+  // hapus chip lama
+  wrap.querySelectorAll('.chip').forEach(c => c.remove());
+  // sisipkan chip sebelum input
+  selectedPersonil.forEach(name=>{
+    const chip = document.createElement('span');
+    chip.className = 'chip';
+    chip.innerHTML = `${name} <button type="button" aria-label="Hapus">×</button>`;
+    chip.querySelector('button').onclick = (e)=>{ e.stopPropagation(); removePersonil(name); };
+    wrap.insertBefore(chip, input);
+  });
 }
 
 /* ========= FOTO: preview + kompres ========= */
@@ -384,8 +492,7 @@ function previewPhotos(input){
     const r = new FileReader();
     r.onload = e => {
       const img = document.createElement('img');
-      img.src = e.target.result;
-      img.className = 'preview-img';
+      img.src = e.target.result; img.className = 'preview-img';
       c.appendChild(img);
     };
     r.readAsDataURL(f);
@@ -419,11 +526,10 @@ async function compressImage(file){
 async function submitForm(){
   const tgl     = document.getElementById('tanggal').value;
   const jenis   = document.getElementById('jenis').value;
-  const personil = document.getElementById('personil').value;
   const lokasi  = document.getElementById('lokasi').value;
 
-  if (!tgl || !jenis || !personil || !lokasi){
-    toast('Lengkapi Tanggal, Jenis, Personil, dan Lokasi!', true);
+  if (!tgl || !jenis || !lokasi || selectedPersonil.length === 0){
+    toast('Lengkapi Tanggal, Jenis, Personil (min 1), dan Lokasi!', true);
     return;
   }
 
@@ -436,31 +542,47 @@ async function submitForm(){
     }
 
     const payload = {
-      tanggal: tgl, jenis, personil, lokasi,
+      tanggal: tgl,
+      jenis,
+      personil: selectedPersonil,          // ← array
+      lokasi,
       keterangan: document.getElementById('keterangan').value,
       fotos,
-      newMasterData: tempNewMaster
+      newMasterData: tempNewMaster         // ← semua array
     };
 
-    const res = await fetch(GAS_URL, { method:'POST', body: JSON.stringify(payload) });
-    const result = await res.json();
+    // Kirim sebagai text/plain agar TIDAK memicu CORS preflight
+    const res = await fetch(GAS_URL, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+    });
+
+    const text = await res.text();
+    let result;
+    try { result = JSON.parse(text); }
+    catch {
+      console.error('Respons bukan JSON:', text.slice(0,300));
+      toast('Respons server tidak valid. Cek deployment GAS.', true);
+      return;
+    }
 
     if (result.status === 'success'){
       toast('✅ Aktivitas berhasil disimpan!');
       document.getElementById('keterangan').value = '';
       document.getElementById('previewContainer').innerHTML = '';
       document.getElementById('fotoInput').value = '';
-      document.getElementById('personil').value = '';
       document.getElementById('lokasi').value = '';
+      selectedPersonil = []; renderChips();
       selectedFiles = [];
-      tempNewMaster = { nama:null, jenis:null, lokasi:null };
-      await loadMasterData();     // refresh dropdown + filter
+      tempNewMaster = { nama: [], jenis: [], lokasi: [] };
+      await loadMasterData();
     } else {
-      toast('❌ ' + result.message, true);
+      toast('❌ ' + (result.message || 'Gagal menyimpan'), true);
     }
   } catch(err){
     console.error(err);
-    toast('❌ Kesalahan jaringan', true);
+    toast('❌ Kesalahan jaringan: ' + (err.message || err), true);
   } finally {
     showLoading(false);
   }
@@ -469,21 +591,19 @@ async function submitForm(){
 /* ========= LIST + FILTER ========= */
 async function loadActivityList(){
   const tb = document.querySelector('#activityTable tbody');
-  tb.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted)">Memuat…</td></tr>';
+  tb.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted)">Memuat…</td></tr>';
   try{
     const res = await fetch(`${GAS_URL}?action=getAktivitas`);
     allActivities = await res.json();
     if (!Array.isArray(allActivities)) allActivities = [];
-
     renderTable(allActivities);
 
-    // Sertakan jenis dari histori yang mungkin belum ada di Master
     const extra = [...new Set(allActivities.map(a=>a.jenis).filter(Boolean))];
     const merged = [...new Set([...masterData.jenis, ...extra])].sort();
     populateFilterJenis(merged);
   } catch(e){
     console.error(e);
-    tb.innerHTML = '<tr><td colspan="4" style="color:var(--danger)">Gagal memuat data.</td></tr>';
+    tb.innerHTML = '<tr><td colspan="5" style="color:var(--danger)">Gagal memuat data.</td></tr>';
   }
 }
 
@@ -491,7 +611,7 @@ function renderTable(rows){
   const tb = document.querySelector('#activityTable tbody');
   tb.innerHTML = '';
   if (!rows.length){
-    tb.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted)">Tidak ada aktivitas.</td></tr>';
+    tb.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted)">Tidak ada aktivitas.</td></tr>';
     return;
   }
   rows.slice().reverse().forEach(item=>{
@@ -502,6 +622,7 @@ function renderTable(rows){
     tr.innerHTML = `
       <td>${formatTanggal(item.tanggal)}</td>
       <td>${item.jenis || '-'}</td>
+      <td>${item.personil || '-'}</td>
       <td>${item.lokasi || '-'}</td>
       <td>${n ? `<button class="clay-btn small" onclick='openModal(${fotosJson})'>📷 ${n}</button>` : '-'}</td>
     `;
@@ -513,7 +634,6 @@ function applyFilter(){
   const from  = document.getElementById('filterFrom').value;
   const to    = document.getElementById('filterTo').value;
   const jenis = document.getElementById('filterJenis').value;
-
   const filtered = allActivities.filter(a=>{
     const t = String(a.tanggal).slice(0,10);
     if (from  && t < from) return false;
@@ -538,7 +658,6 @@ function openModal(fotos){
   const modal  = document.getElementById('imageModal');
   const main   = document.getElementById('modalImg');
   const thumbs = document.getElementById('modalThumbs');
-
   main.src = fotos[0];
   thumbs.innerHTML = '';
   fotos.forEach((url,i)=>{
