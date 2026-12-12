@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aktivitas Khusus ERT</title>
+    <style>
+        :root {
+            --bg: #F0EEFB;
+            --surface: #FBFAFF;
+            --primary: #7C5CFC;
+            --text: #2E2A45;
+            --shadow: 8px 8px 16px rgba(0,0,0,0.15), inset -4px -4px 8px rgba(0,0,0,0.1), inset 4px 4px 8px rgba(255,255,255,0.8);
+            --shadow-inset: inset 4px 4px 8px rgba(0,0,0,0.1), inset -4px -4px 8px rgba(255,255,255,0.8);
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container { width: 100%; max-width: 600px; }
+        
+        /* Claymorphism Styles */
+        .clay-card {
+            background: var(--surface);
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        .clay-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 15px 25px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #5a3fd6;
+            transition: all 0.1s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .clay-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #5a3fd6; }
+        .clay-input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 15px;
+            background: var(--bg);
+            box-shadow: var(--shadow-inset);
+            box-sizing: border-box;
+            font-family: inherit;
+            font-size: 14px;
+        }
+        .clay-input:focus { outline: 2px solid var(--primary); }
+        
+        /* Tab Menu */
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+        .tab-btn { flex: 1; padding: 15px; border: none; border-radius: 20px; background: #E0DDF0; font-weight: bold; cursor: pointer; }
+        .tab-btn.active { background: var(--primary); color: white; box-shadow: var(--shadow); }
+
+        /* Photo Preview */
+        .photo-preview-container { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+        .preview-img { width: 80px; height: 80px; object-fit: cover; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+
+        /* Table View */
+        .activity-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        .activity-table th, .activity-table td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; font-size: 14px; }
+        .activity-table th { background: var(--bg); border-radius: 10px 10px 0 0; }
+        .clickable-row { cursor: pointer; }
+        .clickable-row:hover { background: #f9f9f9; }
+
+        /* Modal for Image */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center; }
+        .modal img { max-width: 90%; max-height: 90%; border-radius: 20px; }
+
+        /* Loading Overlay */
+        #loading { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(240,238,251,0.8); z-index: 2000; flex-direction: column; justify-content: center; align-items: center; }
+        .loader { border: 8px solid #f3f3f3; border-top: 8px solid var(--primary); border-radius: 50%; width: 60px; height: 60px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        .add-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--primary); color: white; border: none; font-size: 20px; line-height: 1; cursor: pointer; margin-left: 5px; box-shadow: 0 3px 0 #5a3fd6; }
+        .input-group { display: flex; align-items: center; margin-bottom: 15px; }
+        .input-group .clay-input { margin-bottom: 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 style="text-align:center; color: var(--primary);">Aktivitas Khusus ERT</h1>
+    
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('form')">Isi Form</button>
+        <button class="tab-btn" onclick="switchTab('list')">Lihat Aktivitas</button>
+    </div>
+
+    <!-- FORM SECTION -->
+    <div id="section-form" class="clay-card">
+        <label>Tanggal Aktivitas</label>
+        <input type="date" id="tanggal" class="clay-input">
+
+        <label>Jenis Aktivitas</label>
+        <div class="input-group">
+            <select id="jenis" class="clay-input"></select>
+            <button class="add-btn" onclick="addMaster('jenis')">+</button>
+        </div>
+
+        <label>Nama Personil</label>
+        <div class="input-group">
+            <select id="personil" class="clay-input"></select>
+            <button class="add-btn" onclick="addMaster('nama')">+</button>
+        </div>
+
+        <label>Lokasi</label>
+        <div class="input-group">
+            <select id="lokasi" class="clay-input"></select>
+            <button class="add-btn" onclick="addMaster('lokasi')">+</button>
+        </div>
+
+        <label>Keterangan</label>
+        <textarea id="keterangan" class="clay-input" rows="3"></textarea>
+
+        <label>Dokumentasi (Maks 3 Foto)</label>
+        <input type="file" id="fotoInput" accept="image/*" multiple class="clay-input" onchange="previewPhotos(this)">
+        <div class="photo-preview-container" id="previewContainer"></div>
+
+        <button class="clay-btn" onclick="submitForm()">Simpan Aktivitas</button>
+    </div>
+
+    <!-- LIST SECTION -->
+    <div id="section-list" class="clay-card" style="display:none;">
+        <table class="activity-table" id="activityTable">
+            <thead>
+                <tr><th>Tanggal</th><th>Jenis</th><th>Lokasi</th><th>Aksi</th></tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal & Loading -->
+<div id="imageModal" class="modal" onclick="this.style.display='none'">
+    <img id="modalImg" src="">
+</div>
+<div id="loading">
+    <div class="loader"></div>
+    <p style="margin-top:20px; font-weight:bold;">Menyimpan & Mengompres...</p>
+</div>
+
+<script>
+    // GANTI DENGAN URL WEB APP GAS ANDA
+    const GAS_URL = 'URL_WEB_APP_ANDA_DISINI';
+    
+    let masterData = { nama: [], jenis: [], lokasi: [] };
+    let selectedFiles = [];
+
+    // Inisialisasi
+    document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('tanggal').valueAsDate = new Date();
+        loadMasterData();
+        loadActivityList();
+    });
+
+    function switchTab(tab) {
+        document.getElementById('section-form').style.display = tab === 'form' ? 'block' : 'none';
+        document.getElementById('section-list').style.display = tab === 'list' ? 'block' : 'none';
+        document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+            btn.classList.toggle('active', (tab === 'form' && i === 0) || (tab === 'list' && i === 1));
+        });
+        if(tab === 'list') loadActivityList();
+    }
+
+    // Ambil Data Master dari GAS
+    async function loadMasterData() {
+        try {
+            const res = await fetch(`${GAS_URL}?action=getMaster`);
+            masterData = await res.json();
+            populateSelect('jenis', masterData.jenis);
+            populateSelect('personil', masterData.nama);
+            populateSelect('lokasi', masterData.lokasi);
+        } catch (e) { console.error('Gagal load master', e); }
+    }
+
+    function populateSelect(id, items) {
+        const select = document.getElementById(id);
+        select.innerHTML = '<option value="">-- Pilih --</option>';
+        items.forEach(item => {
+            const opt = document.createElement('option');
+            opt.value = item; opt.textContent = item;
+            select.appendChild(opt);
+        });
+    }
+
+    // Fitur Tambah Master Data (Langsung kirim ke GAS saat submit form nanti, atau bisa juga langsung)
+    // Untuk kesederhanaan, kita tampung di variabel sementara dan kirim saat simpan form
+    let tempNewMaster = { nama: null, jenis: null, lokasi: null };
+    function addMaster(type) {
+        const val = prompt(`Masukkan ${type} baru:`);
+        if (val) {
+            if (type === 'nama') tempNewMaster.nama = val;
+            if (type === 'jenis') tempNewMaster.jenis = val;
+            if (type === 'lokasi') tempNewMaster.lokasi = val;
+            alert('Data baru akan ditambahkan ke Master saat form disimpan.');
+        }
+    }
+
+    // Kompresi Gambar di Sisi Klien (Sangat penting untuk HP)
+    async function compressImage(file) {
+        return new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = (e) => {
+                const img = new Image();
+                img.src = e.target.result;
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const MAX_WIDTH = 800; // Resolusi cukup untuk dokumentasi
+                    let scale = 1;
+                    if (img.width > MAX_WIDTH) scale = MAX_WIDTH / img.width;
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    // Kualitas 0.7 (JPEG) sangat efisien
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+                    resolve({
+                        mimeType: 'image/jpeg',
+                        data: dataUrl.split(',')[1] // Ambil base64 saja
+                    });
+                };
+            };
+        });
+    }
+
+    function previewPhotos(input) {
+        const container = document.getElementById('previewContainer');
+        container.innerHTML = '';
+        selectedFiles = Array.from(input.files).slice(0, 3); // Maks 3
+        
+        selectedFiles.forEach(file => {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                img.className = 'preview-img';
+                container.appendChild(img);
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    async function submitForm() {
+        const btn = document.querySelector('.clay-btn');
+        const loading = document.getElementById('loading');
+        
+        // Validasi sederhana
+        if(!document.getElementById('tanggal').value || !document.getElementById('jenis').value) {
+            alert('Tanggal dan Jenis wajib diisi!'); return;
+        }
+
+        loading.style.display = 'flex';
+        btn.disabled = true;
+
+        try {
+            // 1. Kompres semua foto
+            const compressedFotos = [];
+            for (let file of selectedFiles) {
+                const compressed = await compressImage(file);
+                compressedFotos.push(compressed);
+            }
+
+            // 2. Siapkan data
+            const payload = {
+                tanggal: document.getElementById('tanggal').value,
+                jenis: document.getElementById('jenis').value,
+                personil: document.getElementById('personil').value,
+                lokasi: document.getElementById('lokasi').value,
+                keterangan: document.getElementById('keterangan').value,
+                fotos: compressedFotos,
+                newMasterData: tempNewMaster // Kirim data master baru jika ada
+            };
+
+            // 3. Kirim ke GAS
+            const response = await fetch(GAS_URL, {
+                method: 'POST',
+                body: JSON.stringify(payload)
+            });
+            const result = await response.json();
+
+            if (result.status === 'success') {
+                alert('✅ Aktivitas berhasil disimpan!');
+                // Reset form
+                document.getElementById('keterangan').value = '';
+                document.getElementById('previewContainer').innerHTML = '';
+                document.getElementById('fotoInput').value = '';
+                selectedFiles = [];
+                tempNewMaster = { nama: null, jenis: null, lokasi: null };
+                loadMasterData(); // Refresh dropdown jika ada data master baru
+            } else {
+                alert('❌ Gagal: ' + result.message);
+            }
+        } catch (error) {
+            alert('❌ Terjadi kesalahan jaringan: ' + error);
+        } finally {
+            loading.style.display = 'none';
+            btn.disabled = false;
+        }
+    }
+
+    // Load Tabel Aktivitas
+    async function loadActivityList() {
+        const tbody = document.querySelector('#activityTable tbody');
+        tbody.innerHTML = '<tr><td colspan="4">Memuat data...</td></tr>';
+        try {
+            const res = await fetch(`${GAS_URL}?action=getAktivitas`);
+            const data = await res.json();
+            tbody.innerHTML = '';
+            if (data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4">Belum ada aktivitas.</td></tr>';
+                return;
+            }
+            data.reverse().forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = 'clickable-row';
+                tr.innerHTML = `
+                    <td>${item.tanggal}</td>
+                    <td>${item.jenis}</td>
+                    <td>${item.lokasi}</td>
+                    <td><button class="clay-btn" style="padding:5px 10px; font-size:12px; width:auto;" onclick='showPhotos(${JSON.stringify(item.fotos)})'>Lihat Foto</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        } catch (e) {
+            tbody.innerHTML = '<tr><td colspan="4">Gagal memuat data.</td></tr>';
+        }
+    }
+
+    function showPhotos(urls) {
+        if (!urls || urls.length === 0) { alert('Tidak ada foto.'); return; }
+        // Tampilkan foto pertama di modal (bisa dikembangkan untuk slider)
+        const modal = document.getElementById('imageModal');
+        const img = document.getElementById('modalImg');
+        img.src = urls[0];
+        modal.style.display = 'flex';
+    }
+</script>
+
+</body>
+</html>
